@@ -1,0 +1,42 @@
+name: Test Discord webhooks
+on: workflow_dispatch
+permissions: {}
+jobs:
+  test:
+    if: github.event.repository.private == false && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Send one test per configured channel
+        shell: python
+        env:
+          HOOKS: ${{ secrets.DISCORD_WEBHOOKS }}
+        run: |
+          import http.client
+          import json
+          import os
+          import re
+
+          channels = set("artificial-intelligence cybersecurity software-and-cloud robotics-and-automation science-and-hardware startups-and-business research-papers github-trending early-signals cross-industry-opportunities weekly-report worth-learning".split())
+          hooks = json.loads(os.environ["HOOKS"] or "{}")
+          if not isinstance(hooks, dict) or not hooks or set(hooks) - channels:
+              raise SystemExit("Check DISCORD_WEBHOOKS and its channel names")
+          failed = False
+          for channel, url in hooks.items():
+              if not isinstance(url, str) or not re.fullmatch(r"https://discord\.com/api/webhooks/[0-9]+/[\w-]+", url):
+                  print(channel, "invalid webhook")
+                  failed = True
+                  continue
+              conn = http.client.HTTPSConnection("discord.com", timeout=10)
+              try:
+                  body = json.dumps({"content": f"Technology Radar connection test for #{channel}.", "allowed_mentions": {"parse": []}})
+                  conn.request("POST", url.removeprefix("https://discord.com") + "?wait=true", body, {"Content-Type":"application/json","User-Agent":"TechnologyRadar/1.0"})
+                  status = conn.getresponse().status
+                  print(channel, status)
+                  failed |= status != 200
+              except OSError:
+                  print(channel, "connection failed")
+                  failed = True
+              finally:
+                  conn.close()
+          raise SystemExit(int(failed))
