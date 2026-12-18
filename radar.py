@@ -77,7 +77,7 @@ def main():
     parser.add_argument("--partial-report",action="store_true")
     args=parser.parse_args()
     today=datetime.now(timezone.utc).date()
-    week=today-timedelta(days=today.weekday())
+    week=today-timedelta(days=(today.weekday()-4)%7)
     DATA.mkdir(exist_ok=True)
     path=DATA/f"{week}.items.json"
     rows=load(path,{})

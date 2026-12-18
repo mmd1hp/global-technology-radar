@@ -2,7 +2,7 @@
 
 ## Installation
 
-Create a public GitHub repository and copy this directory, including .github, to its root. Enable Actions and permit workflows to write repository contents. The default branch must accept commits from the workflow. Run Technology Radar manually once to check collection. Daily collection runs at 06:27 UTC. After the UTC week closes, weekly.md contains the report. The first report may cover a partial week.
+Create a public GitHub repository and copy this directory, including .github, to its root. Enable Actions and permit workflows to write repository contents. The default branch must accept commits from the workflow. Run Technology Radar manually once to check collection. Daily collection runs at 06:27 UTC. Each Friday after the Friday–Thursday reporting week closes, weekly.md contains the report. The first report may cover a partial week.
 
 For local use with Python 3.12, install the parser with `python -m pip install -r requirements.txt`, run `python -m unittest -v`, then run `python radar.py`. Local runs collect data without sending messages. Dates use UTC.
 
