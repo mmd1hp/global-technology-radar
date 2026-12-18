@@ -1,0 +1,124 @@
+{
+  "retention_weeks": 12,
+  "weights": {
+    "github": 20,
+    "sources": 20,
+    "research": 15,
+    "community": 15,
+    "adoption": 15,
+    "relevance": 10,
+    "freshness": 5
+  },
+  "categories": {
+    "artificial-intelligence": [
+      30,
+      "machine learning|neural|inference|llm|language model|artificial intelligence|agents"
+    ],
+    "cybersecurity": [
+      30,
+      "security|vulnerabilit|authentication|malware|cryptograph"
+    ],
+    "software-and-cloud": [
+      15,
+      "cloud|compiler|framework|database|distributed"
+    ],
+    "robotics-and-automation": [
+      10,
+      "robot|autonomous|automation|iot"
+    ],
+    "science-and-hardware": [
+      10,
+      "quantum|chip|semiconductor|energy|biotech|space|health"
+    ],
+    "startups-and-business": [
+      5,
+      "startup|investment|funding|hiring|business"
+    ]
+  },
+  "sources": [
+    [
+      "HF",
+      "research",
+      "papers",
+      "https://huggingface.co/api/daily_papers"
+    ],
+    [
+      "arXiv",
+      "research",
+      "rss",
+      "https://rss.arxiv.org/rss/cs.AI"
+    ],
+    [
+      "MIT",
+      "research",
+      "rss",
+      "https://news.mit.edu/rss/research"
+    ],
+    [
+      "Nature",
+      "research",
+      "rss",
+      "https://www.nature.com/nature.rss"
+    ],
+    [
+      "GitHub",
+      "github",
+      "repos",
+      "https://api.github.com/search/repositories"
+    ],
+    [
+      "HN",
+      "community",
+      "hn",
+      "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=60"
+    ],
+    [
+      "Cloudflare",
+      "engineering",
+      "rss",
+      "https://blog.cloudflare.com/rss/"
+    ],
+    [
+      "PortSwigger",
+      "security",
+      "rss",
+      "https://portswigger.net/research/rss"
+    ],
+    [
+      "GitHub Advisories",
+      "security",
+      "advisories",
+      "https://api.github.com/advisories?per_page=30"
+    ],
+    [
+      "YC",
+      "business",
+      "rss",
+      "https://www.ycombinator.com/blog/rss/"
+    ],
+    [
+      "Product Hunt",
+      "business",
+      "rss",
+      "https://www.producthunt.com/feed"
+    ],
+    [
+      "TechCrunch",
+      "business",
+      "rss",
+      "https://techcrunch.com/feed/"
+    ],
+    [
+      "IEEE",
+      "science",
+      "rss",
+      "https://spectrum.ieee.org/feeds/feed.rss"
+    ],
+    [
+      "MIT Technology Review",
+      "science",
+      "rss",
+      "https://www.technologyreview.com/feed/"
+    ]
+  ]
+}
