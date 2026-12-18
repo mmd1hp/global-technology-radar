@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '27 6 * * *'
   workflow_dispatch:
+    inputs:
+      partial_report:
+        description: Send a partial-week report to weekly-report
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -20,9 +25,15 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       - run: python -m unittest -v
-      - run: python radar.py --send
+      - run: |
+          if [ "$PARTIAL_REPORT" = "true" ]; then
+            python radar.py --send --partial-report
+          else
+            python radar.py --send
+          fi
         env:
           DISCORD_WEBHOOKS: ${{ secrets.DISCORD_WEBHOOKS }}
+          PARTIAL_REPORT: ${{ inputs.partial_report }}
       - name: Persist observations and delivery receipts
         if: always()
         run: |

@@ -37,6 +37,7 @@ def deliver(messages, week):
             with urlopen(Request(url,data=body,headers={"Content-Type":"application/json","User-Agent":"GlobalTechRadar/1.0"}),timeout=12):
                 sent.append(channel)
                 save(ledger,sent)
+                print("Delivered",channel)
         except Exception as error:
             print("Delivery failed",channel,type(error).__name__,getattr(error,"code",""))
 
@@ -73,6 +74,7 @@ def report(topics, week):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--send",action="store_true")
+    parser.add_argument("--partial-report",action="store_true")
     args=parser.parse_args()
     today=datetime.now(timezone.utc).date()
     week=today-timedelta(days=today.weekday())
@@ -96,6 +98,24 @@ def main():
         except Exception as error:
             print(source[0],"unavailable",type(error).__name__,getattr(error,"code",""))
     save(path,rows)
+    if args.partial_report:
+        if not success or not rows:
+            raise SystemExit("No fresh source data for partial report")
+        topics=rank(list(rows.values()),{}, {},CONFIG)
+        body,_=report(topics,week)
+        heading=f"# Technology Radar · partial week of {week}\nWeekly growth is unavailable.\n"
+        Path("partial-report.md").write_text(heading+body.split("\n",1)[1],encoding="utf8")
+        report_url=f"https://github.com/{os.environ.get('GITHUB_REPOSITORY','')}/blob/{os.environ.get('GITHUB_REF_NAME','main')}/partial-report.md"
+        lines=[heading]
+        for term, topic in list(topics.items())[:4]:
+            evidence=topic["evidence"][0]
+            lines.append(f"**{term}** · {topic['score']}/100 · {topic['stage']} · {topic['mentions']} sampled mentions · {topic['confidence']} confidence\n<{evidence['url']}>")
+        if args.send:
+            receipt=f"{week}.partial"
+            deliver({"weekly-report":"\n\n".join(lines+[f"Full report: <{report_url}>"])},receipt)
+            if "weekly-report" not in load(DATA/f"{receipt}.sent.json",[]):
+                raise SystemExit("Partial report delivery failed")
+        return
     closed=week-timedelta(days=7)
     sample=DATA/f"{closed}.items.json"
     if sample.exists():
